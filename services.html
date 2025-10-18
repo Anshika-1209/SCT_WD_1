@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyBrand - Services</title>
+  <style>
+    /* Reset & Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #f0f5ff, #eaf0ff);
+      color: #2c3e50;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, box-shadow 0.4s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #6a11cb;
+    }
+
+    nav.scrolled .logo {
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c3e50;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: #00e6e6;
+      transition: width 0.3s;
+    }
+
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after {
+      width: 100%;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: #00e6e6;
+    }
+
+    nav.scrolled .nav-links li a {
+      color: #f1f1f1;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #2c3e50;
+    }
+
+    nav.scrolled .hamburger div {
+      background: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: #6a11cb;
+        height: calc(100vh - 70px);
+        width: 200px;
+        flex-direction: column;
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+        transition: right 0.3s ease;
+        border-radius: 0 0 0 8px;
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-links li a {
+        color: #fff;
+        font-size: 1.1rem;
+      }
+
+      .nav-links li a::after {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Services Section */
+    main {
+      padding: 120px 20px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    main h1 {
+      font-size: 3rem;
+      color: #2575fc;
+      margin-bottom: 1.2rem;
+    }
+
+    main p.description {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 3rem;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .service-item {
+      background: #fff;
+      padding: 1.8rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgb(0 0 0 / 0.05);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+
+    .service-item:hover {
+      box-shadow: 0 12px 30px rgb(0 0 0 / 0.1);
+      transform: translateY(-6px);
+    }
+
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #6a11cb;
+    }
+
+    .service-desc {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">MyBrand</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="features.html" class="nav-link">Features</a></li>
+      <li><a href="services.html" class="nav-link active">Services</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Our Services</h1>
+    <p class="description">Explore the wide range of services we provide to help you succeed.</p>
+
+    <div class="services-list">
+      <div class="service-item">
+        <div class="service-title">Custom Web Development</div>
+        <div class="service-desc">We build tailored websites and applications that perfectly fit your business needs.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">UI/UX Design</div>
+        <div class="service-desc">Create beautiful, user-friendly designs that engage and convert visitors effectively.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">SEO & Digital Marketing</div>
+        <div class="service-desc">Boost your online presence with our expert SEO strategies and marketing campaigns.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">Maintenance & Support</div>
+        <div class="service-desc">Keep your website secure and up-to-date with our reliable maintenance plans.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const navLinkElements = document.querySelectorAll('.nav-link');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    function highlightActiveLink() {
+      navLinkElements.forEach(link => {
+        if (link.href === window.location.href) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+    highlightActiveLink();
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
